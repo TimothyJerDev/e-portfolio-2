@@ -4,23 +4,35 @@
 
 function contact(event) {
   event.preventDefault();
-  const loading = document.querySelector('.modal__overlay--loading')
-  const success = document.querySelector('.modal__overlay--success')
-  loading.classList += " modal__overlay--visible"
-  
+  const loading = document.querySelector(".modal__overlay--loading");
+  const success = document.querySelector(".modal__overlay--success");
+  loading.classList += " modal__overlay--visible";
+
   emailjs
-  .sendForm(
-    'service_xced0tl',
-    'template_2j3129w',
-    event.target,
-    '3XCrlciAXC2QPKr2E'
-  ).then (() => {
-    loading.classList.remove("modal__overlay--visible")
-    success.classList += " modal__overlay--visible"
-  }).catch(() => {
-    loading.classList += ("modal__overlay--visible")
-    alert(
-      "The email sevice is temporarily unavailable. Please contact me directly on jernigan.timothy810@gmail.com"
+    .sendForm(
+      "service_xced0tl",
+      "template_2j3129w",
+      event.target,
+      "3XCrlciAXC2QPKr2E",
     )
-  })
+    .then(() => {
+      loading.classList.remove("modal__overlay--visible");
+      success.classList += " modal__overlay--visible";
+    })
+    .catch(() => {
+      loading.classList += "modal__overlay--visible";
+      alert(
+        "The email sevice is temporarily unavailable. Please contact me directly on jernigan.timothy810@gmail.com",
+      );
+    });
+}
+
+let isModalOpen = false;
+function toggleModal() {
+  if (isModalOpen) {
+    isModalOpen = false;
+    return document.body.classList.remove("modal--open")
+  }
+  isModalOpen = true;
+  document.body.classList += " modal--open";
 }
